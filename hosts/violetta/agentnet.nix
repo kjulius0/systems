@@ -21,18 +21,20 @@ in
       enable = true;
       target = "portal.ultraviolet.law";
     };
-    # the legal knowledge base for search_law and read_law_document
-    # (approved 2026-11-08, ultraviolet's image 2026-11-12): kbserver with its
-    # index as a container on 127.0.0.1:8091, pinned by its digest; ~1.1 GB
-    # to pull, ~2 GB on disk, during an update briefly two. Two files by hand,
-    # outside the Nix store: /etc/agentnet/kb-env with EMBEDDING_API_KEY=…
+    # the legal knowledge base for search_law and read_law_document, and for
+    # search_practice and read_practice_document (approved 2026-11-08, image
+    # 2026-11-23 approved 2026-11-24: all fields of law, 337,800 documents,
+    # and Klotzkette's practice guides): kbserver with its index as a
+    # container on 127.0.0.1:8091, pinned by its digest; ~11 GB to pull,
+    # ~18 GB on disk, during an update briefly two (~40 GB free). Two files
+    # by hand, outside the Nix store: /etc/agentnet/kb-env with EMBEDDING_API_KEY=…
     # (OpenAI, embeds the agents' queries) and /etc/agentnet/ghcr-token, a
     # GitHub token with read:packages for simply-legal's private package.
     # registryUser: the GitHub user of that token – left empty until it
     # exists, the module refuses to build without it
     knowledgebase = {
       enable = true;
-      image = "ghcr.io/simply-legal/kbservice/kb-ultraviolet:2026-11-12@sha256:1f991a0f40de036f08b3dace7b592ebbcb0f1dc66725a8c2bac85694b187fa2c";
+      image = "ghcr.io/simply-legal/kbservice/kb-ultraviolet:2026-11-23@sha256:b789c786725fd8ad99cac63a35892125ea5822d385e5edc89c820231c0ac7f22";
       environmentFile = "/etc/agentnet/kb-env";
       registryUser = "";
       registryTokenFile = "/etc/agentnet/ghcr-token";
