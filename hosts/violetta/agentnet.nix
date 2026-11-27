@@ -23,9 +23,12 @@ in
     };
     # the legal knowledge base for search_law and read_law_document, and for
     # search_practice and read_practice_document (approved 2026-11-08, image
-    # 2026-11-23 approved 2026-11-24: all fields of law, 337,800 documents,
-    # and Klotzkette's practice guides): kbserver with its index as a
-    # container on 127.0.0.1:8091, pinned by its digest; ~11 GB to pull,
+    # 2026-11-27 approved 2026-11-27: all fields of law, 337,800 documents,
+    # Klotzkette's practice guides, the textbooks as internal knowledge):
+    # kbserver with its index as a container, pinned by its digest, on a Unix
+    # socket in /run/agentnet-kb instead of 127.0.0.1:8091 – the agents'
+    # sandboxes share the server's network, a port would be theirs too
+    # (agentnet's design/SANDBOX-NETZ.md, SN1); ~11 GB to pull,
     # ~18 GB on disk, during an update briefly two (~40 GB free). Two files
     # by hand, outside the Nix store: /etc/agentnet/kb-env with EMBEDDING_API_KEY=…
     # (OpenAI, embeds the agents' queries) and /etc/agentnet/ghcr-token, a
@@ -34,7 +37,8 @@ in
     # exists, the module refuses to build without it
     knowledgebase = {
       enable = true;
-      image = "ghcr.io/simply-legal/kbservice/kb-ultraviolet:2026-11-23@sha256:b789c786725fd8ad99cac63a35892125ea5822d385e5edc89c820231c0ac7f22";
+      image = "ghcr.io/simply-legal/kbservice/kb-ultraviolet:2026-11-27@sha256:e4dd4cf0283ce1328d31ffb90b1d476a8b498e85e2379f8cf56af44b1c935bb7";
+      socket = true;
       environmentFile = "/etc/agentnet/kb-env";
       registryUser = "";
       registryTokenFile = "/etc/agentnet/ghcr-token";
