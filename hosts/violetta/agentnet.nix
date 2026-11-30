@@ -26,12 +26,14 @@ in
     # 2026-11-27 approved 2026-11-27: all fields of law, 337,800 documents,
     # Klotzkette's practice guides, the textbooks as internal knowledge):
     # kbserver with its index as a container, pinned by its digest, on a Unix
-    # socket in /run/agentnet-kb instead of 127.0.0.1:8091 – the agents'
+    # socket in /run/agentnet-kb-socket instead of 127.0.0.1:8091 – the agents'
     # sandboxes share the server's network, a port would be theirs too
     # (agentnet's design/SANDBOX-NETZ.md, SN1); ~11 GB to pull,
     # ~18 GB on disk, during an update briefly two (~40 GB free). Two files
     # by hand, outside the Nix store: /etc/agentnet/kb-env with EMBEDDING_API_KEY=…
-    # (OpenAI, embeds the agents' queries) and /etc/agentnet/ghcr-token, a
+    # (a bifrost virtual key that may use OpenAI's text-embedding-3-large;
+    # embeds the agents' queries through bifrost, not OpenAI's own API) and
+    # /etc/agentnet/ghcr-token, a
     # GitHub token with read:packages for simply-legal's private package.
     # registryUser: the GitHub user of that token – left empty until it
     # exists, the module refuses to build without it
@@ -39,6 +41,10 @@ in
       enable = true;
       image = "ghcr.io/simply-legal/kbservice/kb-ultraviolet:2026-11-27@sha256:e4dd4cf0283ce1328d31ffb90b1d476a8b498e85e2379f8cf56af44b1c935bb7";
       socket = true;
+      # the embeddings through the model gateway bifrost (OpenRouter behind
+      # it), the same vectors as OpenAI's own API, so the index stays valid
+      embeddingUrl = "https://logs.simply-legal.ai:8556/v1";
+      embeddingApiModel = "openrouter/openai/text-embedding-3-large";
       environmentFile = "/etc/agentnet/kb-env";
       registryUser = "";
       registryTokenFile = "/etc/agentnet/ghcr-token";
