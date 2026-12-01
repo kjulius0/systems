@@ -35,8 +35,8 @@ in
     # embeds the agents' queries through bifrost, not OpenAI's own API) and
     # /etc/agentnet/ghcr-token, a
     # GitHub token with read:packages for simply-legal's private package.
-    # registryUser: the GitHub user of that token – left empty until it
-    # exists, the module refuses to build without it
+    # registryUser: the GitHub user of that token (a classic token
+    # "violetta-ghcr-pull", read:packages only, no expiry, 2026-12-01)
     knowledgebase = {
       enable = true;
       image = "ghcr.io/simply-legal/kbservice/kb-ultraviolet:2026-11-27@sha256:e4dd4cf0283ce1328d31ffb90b1d476a8b498e85e2379f8cf56af44b1c935bb7";
@@ -46,7 +46,7 @@ in
       embeddingUrl = "https://logs.simply-legal.ai:8556/v1";
       embeddingApiModel = "openrouter/openai/text-embedding-3-large";
       environmentFile = "/etc/agentnet/kb-env";
-      registryUser = "";
+      registryUser = "workmh155";
       registryTokenFile = "/etc/agentnet/ghcr-token";
     };
   };
