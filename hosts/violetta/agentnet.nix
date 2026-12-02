@@ -23,13 +23,14 @@ in
     };
     # the legal knowledge base for search_law and read_law_document, and for
     # search_practice and read_practice_document (approved 2026-11-08, image
-    # 2026-11-27 approved 2026-11-27: all fields of law, 337,800 documents,
+    # 2026-12-02 approved 2026-12-02: all fields of law but the Bundestag's
+    # bills and the BGH's criminal senates before 2000, 297,337 documents,
     # Klotzkette's practice guides, the textbooks as internal knowledge):
     # kbserver with its index as a container, pinned by its digest, on a Unix
     # socket in /run/agentnet-kb-socket instead of 127.0.0.1:8091 – the agents'
     # sandboxes share the server's network, a port would be theirs too
-    # (agentnet's design/SANDBOX-NETZ.md, SN1); ~11 GB to pull,
-    # ~18 GB on disk, during an update briefly two (~40 GB free). Two files
+    # (agentnet's design/SANDBOX-NETZ.md, SN1); ~8 GB to pull,
+    # ~14 GB on disk, during an update briefly two (~30 GB free). Two files
     # by hand, outside the Nix store: /etc/agentnet/kb-env with EMBEDDING_API_KEY=…
     # (a bifrost virtual key that may use OpenAI's text-embedding-3-large;
     # embeds the agents' queries through bifrost, not OpenAI's own API) and
@@ -39,7 +40,7 @@ in
     # "violetta-ghcr-pull", read:packages only, no expiry, 2026-12-01)
     knowledgebase = {
       enable = true;
-      image = "ghcr.io/simply-legal/kbservice/kb-ultraviolet:2026-11-27@sha256:e4dd4cf0283ce1328d31ffb90b1d476a8b498e85e2379f8cf56af44b1c935bb7";
+      image = "ghcr.io/simply-legal/kbservice/kb-ultraviolet:2026-12-02@sha256:a948db93e811197d38b806cf0e2531d8c69c789e4f07d88208ca1846e10036fb";
       socket = true;
       # the embeddings through the model gateway bifrost (OpenRouter behind
       # it), the same vectors as OpenAI's own API, so the index stays valid
