@@ -1,6 +1,6 @@
 # violetta — Wodanio VPS, 91.24.43.181 (app.ultraviolet.law: public DNS and ~/.ssh/config alias).
 # Workload: Jitsi Meet (./jitsi.nix), agentnet on app.ultraviolet.law
-# (./agentnet.nix).
+# (./agentnet.nix), host metrics to SigNoz (./monitoring.nix).
 { ... }:
 {
   imports = [
@@ -8,6 +8,7 @@
     ./jitsi.nix
     ./jitsi-unstable.nix
     ./agentnet.nix
+    ./monitoring.nix
   ];
 
   networking.hostName = "violetta";
