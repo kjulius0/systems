@@ -6,11 +6,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1796735848,
-        "narHash": "sha256-ihmWPqLvsHL1xmdw/J9R4HLxExqd2Bu0cImPuhdshP8=",
+        "lastModified": 1796737311,
+        "narHash": "sha256-K/59XG8o5Soi9vcGcEGdpugJZ5Rkx2uAbblTkE/K/yo=",
         "ref": "full-prototype",
-        "rev": "ff08f1d7826afd3351d59a5a682cf2a2639ef723",
-        "revCount": 538,
+        "rev": "efaa77c91251bcd5d45926f7a6c0116468a72c1a",
+        "revCount": 540,
         "type": "git",
         "url": "ssh://git@github.com/simply-Legal/agentnet"
       },
