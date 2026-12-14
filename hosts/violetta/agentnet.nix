@@ -15,6 +15,9 @@ in
     # ZITADEL_ISSUER/_PAT/_ORG_ID, MJ_APIKEY_PUBLIC/_PRIVATE,
     # MAIL_FROM_EMAIL/_NAME, PUBLIC_BASE_URL
     environmentFile = "/etc/agentnet/env";
+    # speech input in the text fields: heidi's speech server, through the
+    # tunnel of ./speech-tunnel.nix
+    speech.url = "http://127.0.0.1:18000/v1";
     # firms' own client portal addresses (CNAME to portal.ultraviolet.law):
     # nginx answers other hostnames with certificates fetched on demand
     portalDomains = {
@@ -62,6 +65,13 @@ in
       # X-Forwarded-Proto: the app's force_ssl trusts it; without it every
       # proxied request looks like plain http and gets redirected forever
       recommendedProxySettings = true;
+    };
+    # a recording of speech input (agentnet design/SPRACHEINGABE.md): up to
+    # five minutes of WAV; nginx's default of 1 MB is half a minute
+    locations."= /speech" = {
+      proxyPass = "http://127.0.0.1:${toString config.services.agentnet.port}";
+      recommendedProxySettings = true;
+      extraConfig = "client_max_body_size 12m;";
     };
   };
 }
