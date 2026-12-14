@@ -66,12 +66,5 @@ in
       # proxied request looks like plain http and gets redirected forever
       recommendedProxySettings = true;
     };
-    # a recording of speech input (agentnet design/SPRACHEINGABE.md): up to
-    # five minutes of WAV; nginx's default of 1 MB is half a minute
-    locations."= /speech" = {
-      proxyPass = "http://127.0.0.1:${toString config.services.agentnet.port}";
-      recommendedProxySettings = true;
-      extraConfig = "client_max_body_size 12m;";
-    };
   };
 }
