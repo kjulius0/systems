@@ -1,16 +1,21 @@
-# agentnet on app.ultraviolet.law: the service from the agentnet flake,
-# behind nginx (TLS via ACME). No basic auth: agentnet has its own login
+# agentnet on app.simply-legal.ai (app.ultraviolet.law before the rebranding of
+# 2026-12, which still answers): the service from the agentnet flake, behind
+# nginx (TLS via ACME). No basic auth: agentnet has its own login
 # (Zitadel) and clients reach the client portal directly.
 { agentnet, config, ... }:
 let
-  host = "app.ultraviolet.law";
+  host = "app.simply-legal.ai";
+  # the address before the rebranding (agentnet's design/REBRANDING-SIMPLY-LEGAL.md
+  # D1): pages there move to the same path at host, links in old mails and the
+  # dictation app's API keep working
+  oldHosts = [ "app.ultraviolet.law" ];
 in
 {
   imports = [ agentnet.nixosModules.default ];
 
   services.agentnet = {
     enable = true;
-    inherit host;
+    inherit host oldHosts;
     # DATABASE_URL, SECRET_KEY_BASE, BIFROST_API_KEY, TOKEN_KEY,
     # ZITADEL_ISSUER/_PAT/_ORG_ID, MJ_APIKEY_PUBLIC/_PRIVATE,
     # MAIL_FROM_EMAIL/_NAME, PUBLIC_BASE_URL
@@ -18,11 +23,12 @@ in
     # speech input in the text fields: heidi's speech server, through the
     # tunnel of ./speech-tunnel.nix
     speech.url = "http://127.0.0.1:18000/v1";
-    # firms' own client portal addresses (CNAME to portal.ultraviolet.law):
-    # nginx answers other hostnames with certificates fetched on demand
+    # firms' own client portal addresses (CNAME to portal.simply-legal.ai; those
+    # to portal.ultraviolet.law stay valid, D2): nginx answers other hostnames
+    # with certificates fetched on demand
     portalDomains = {
       enable = true;
-      target = "portal.ultraviolet.law";
+      target = "portal.simply-legal.ai";
     };
     # the legal knowledge base for search_law and read_law_document, and for
     # search_practice and read_practice_document (approved 2026-11-08, image
@@ -56,6 +62,8 @@ in
   };
 
   services.nginx.virtualHosts.${host} = {
+    # one certificate for both names
+    serverAliases = oldHosts;
     enableACME = true;
     forceSSL = true;
     locations."/" = {
