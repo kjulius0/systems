@@ -20,6 +20,11 @@ in
     # ZITADEL_ISSUER/_PAT/_ORG_ID, MJ_APIKEY_PUBLIC/_PRIVATE,
     # MAIL_FROM_EMAIL/_NAME, PUBLIC_BASE_URL
     environmentFile = "/etc/agentnet/env";
+    # the app on a Unix socket only nginx reaches, not on 127.0.0.1:4000: the
+    # agents' sandboxes share the server's network and reached the port past
+    # nginx, with any X-Real-IP (agentnet pentest 2026-12, 1b-F1; accepted on
+    # the test VM in Welle 6). The vhost below proxies to `upstream`
+    socket = true;
     # speech input in the text fields: heidi's speech server, through the
     # tunnel of ./speech-tunnel.nix
     speech.url = "http://127.0.0.1:18000/v1";
@@ -67,7 +72,7 @@ in
     enableACME = true;
     forceSSL = true;
     locations."/" = {
-      proxyPass = "http://127.0.0.1:${toString config.services.agentnet.port}";
+      proxyPass = config.services.agentnet.upstream;
       # LiveView runs over a websocket
       proxyWebsockets = true;
       # X-Forwarded-Proto: the app's force_ssl trusts it; without it every
