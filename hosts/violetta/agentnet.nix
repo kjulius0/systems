@@ -66,6 +66,18 @@ in
     };
   };
 
+  # the access log without what stands behind the "?" of an address: a firm's
+  # phone software opens /anruf?nummer=<the caller's number> (agentnet's
+  # design/TELEFONIE.md TE7), the number would stand in the request and in the
+  # referer of the page's files. For every host of this nginx, otherwise the
+  # default ("combined") format in the default file
+  services.nginx.commonHttpConfig = ''
+    map $request_uri $logged_path { "~^(?<logged_path_part>[^?]*)" $logged_path_part; }
+    map $http_referer $logged_referer { default "-"; "~^(?<logged_referer_part>[^?]+)" $logged_referer_part; }
+    log_format without_query '$remote_addr - $remote_user [$time_local] "$request_method $logged_path $server_protocol" $status $body_bytes_sent "$logged_referer" "$http_user_agent"';
+    access_log /var/log/nginx/access.log without_query;
+  '';
+
   services.nginx.virtualHosts.${host} = {
     # one certificate for both names
     serverAliases = oldHosts;
