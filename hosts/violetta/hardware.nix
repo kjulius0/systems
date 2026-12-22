@@ -1,4 +1,5 @@
-# hardware.nix — Wodanio VPS (Proxmox/KVM, i440FX BIOS, single 50G /dev/sda)
+# hardware.nix — Wodanio VPS (Proxmox/KVM, i440FX BIOS, single /dev/sda: 90G since
+# December 2026, 50G before; the root partition fills it)
 { modulesPath, lib, ... }:
 {
   imports = [ (modulesPath + "/profiles/qemu-guest.nix") ];
